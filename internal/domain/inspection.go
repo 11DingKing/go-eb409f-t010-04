@@ -146,7 +146,7 @@ func (t *InspectionTask) Escalate(now time.Time, escalatedTo string) error {
 
 // IsOverdue reports whether the task has not been filled before the shift ended.
 func (t *InspectionTask) IsOverdue(now time.Time) bool {
-	if t.Status == InspectionCompleted || t.Status == InspectionEscalated || t.Status == InspectionInProgress {
+	if t.Status == InspectionCompleted || t.Status == InspectionEscalated {
 		return false
 	}
 	return now.After(t.ShiftEnd)
